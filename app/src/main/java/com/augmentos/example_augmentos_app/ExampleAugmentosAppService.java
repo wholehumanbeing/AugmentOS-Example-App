@@ -1,6 +1,5 @@
 package com.augmentos.example_augmentos_app;
 
-import android.util.Log;
 
 import com.augmentos.augmentoslib.AugmentOSCommand;
 import com.augmentos.augmentoslib.AugmentOSSettingsManager;
@@ -93,7 +92,6 @@ public class ExampleAugmentosAppService extends SmartGlassesAndroidService {
     // To get phone notifications, subscribe to them with EventBus
     @Subscribe
     public void onNotificationEvent(NotificationEvent event) {
-        Log.d(TAG, "Received event: " + event + ", " + event.text);
         String formattedNotification = event.title + ": " + event.text;
         augmentOSLib.sendReferenceCard("You've got mail!", formattedNotification);
     }
